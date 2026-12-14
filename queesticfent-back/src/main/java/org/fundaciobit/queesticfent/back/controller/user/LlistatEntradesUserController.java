@@ -218,17 +218,11 @@ public class LlistatEntradesUserController extends ModificacioQueEsticFentContro
                 m.setProjecteID(Long.parseLong(projecteIdStr));
             }
             String accioID = request.getParameter("accioID");
-            boolean basecampActive = Boolean
-                    .parseBoolean(Configuracio.getProperty(Constants.QUEESTICFENT_PROPERTY_BASE + "basecamp.enabled"));
             if (String.valueOf(Utils.ACCIO_VACANCES).contentEquals(accioID)) {
                 m.setAccioID(Utils.ACCIO_VACANCES);
                 m.setDada1("Vacances");
                 try {
                     this.create(request, m);
-
-                    if (basecampActive) {
-                        return addBasecampEntry(request, mav, form, m);
-                    }
 
                 } catch (I18NException e) {
                     String msg = "Error afegint vacances: " + I18NUtils.getMessage(e);
@@ -369,13 +363,9 @@ public class LlistatEntradesUserController extends ModificacioQueEsticFentContro
             e.setAllDay(true);
             e.setParticipant_ids(new Integer[] { user.getId() });
 
-            Entry fullEntry = api3.addScheduleEntry(projectID, scheduleID, e);
+            // Entry fullEntry = api3.addScheduleEntry(projectID, scheduleID, e);
 
-            m.setDada2("basecamp.entryID=" + fullEntry.getId());
-
-            this.update(request, m);
-
-            HtmlUtils.saveMessageSuccess(request, "Afegit dia lliure al calendari de BaseCamp");
+            HtmlUtils.saveMessageSuccess(request, "Vacances desades.");
 
         } catch (Throwable th) {
 
@@ -1181,9 +1171,6 @@ public class LlistatEntradesUserController extends ModificacioQueEsticFentContro
         }
         String accioID = request.getParameter("accioID");
 
-        boolean basecampActive = Boolean
-                .parseBoolean(Configuracio.getProperty(Constants.QUEESTICFENT_PROPERTY_BASE + "basecamp.enabled"));
-
         m.setAccioID(Utils.ACCIO_VACANCES);
         m.setDada1("Vacances");
 
@@ -1202,37 +1189,7 @@ public class LlistatEntradesUserController extends ModificacioQueEsticFentContro
         }
         
         
-        if (basecampActive) {
-            return addBasecampEntry(request, mav, form, m);
-        }
-
         mav.setView(new RedirectView(getContextWeb() + LLISTAT_ENTRADES, true));
-        return form;
-
-    }
-
-    private ModificacioQueEsticFentForm addBasecampEntry(HttpServletRequest request, ModelAndView mav,
-            ModificacioQueEsticFentForm form, ModificacioQueEsticFentJPA m) {
-        //Inicialitzar API Basecamp amb configuracio
-        BaseCampApi3 api3 = new BaseCampApi3(Configuracio.getBasecampUrlBase(),
-                Configuracio.getBasecampOrganizationID(), new File(Configuracio.getBasecampTokenPropertiesFile()));
-
-        if (api3.isNecessaryUpdateToken()) {
-            String client_id = Configuracio.getBasecampClientID();
-            String redirectUrl = Configuracio.getBasecampRedirectUrl();
-
-            String getTokenUrl = UpdateTokenUtils.getGetCodeUrl(client_id, redirectUrl);
-
-            request.getSession().setAttribute("__MODIFICACIOID__", m.getModificacioID());
-
-            mav.setView(new RedirectView(getTokenUrl, false));
-
-            return form;
-        }
-
-        mav.setView(
-                new RedirectView(getContextWeb() + "/addbasecampscheduleentries/" + m.getModificacioID(), true));
-
         return form;
     }
 
