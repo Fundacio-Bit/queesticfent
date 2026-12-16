@@ -160,7 +160,7 @@ td:first-child, th:first-child {
                                
                       </c:when>
                       <c:when test="${ vacancesmes.capdesetmanes.get(day)}">
-                               <td width="3%" bgcolor="#F1F1F1">  &nbsp;                  
+                               <td width="3%" bgcolor="#505050">  &nbsp;                  
                                </td>
                       </c:when>
                       <c:when test="${empty personainfo}"><td width="3%">&nbsp;</td></c:when>

@@ -319,7 +319,7 @@ Afegir Entrada
                                         	llista = model.getItemsByDate().get(model.getSelectedMonthStart().getTime());
                                         	String rowbgcolor = null;
                                         	if (isCapDeSetmana) {
-                                        		rowbgcolor = "cccccc";
+                                        		rowbgcolor = "505050";
                                         	} else {
                                         		Calendar yesterday = Calendar.getInstance();
                                         		yesterday.add(Calendar.DATE, -1);
